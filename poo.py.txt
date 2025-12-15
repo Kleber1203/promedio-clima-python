@@ -1,7 +1,12 @@
 # Programa para calcular el promedio semanal del clima
-# usando Programación Orientada a Objetos (POO)
+# utilizando Programación Orientada a Objetos con POLIMORFISMO
 
-class ClimaSemanal:
+class Clima:
+    def calcular_promedio(self):
+        pass  # Método que será redefinido (polimorfismo)
+
+
+class ClimaSemanal(Clima):
     def __init__(self):
         self.__temperaturas = []  # Encapsulamiento
 
@@ -10,8 +15,10 @@ class ClimaSemanal:
             temp = float(input(f"Ingrese la temperatura del día {dia + 1}: "))
             self.__temperaturas.append(temp)
 
+    # Polimorfismo: mismo método, diferente implementación
     def calcular_promedio(self):
         return sum(self.__temperaturas) / len(self.__temperaturas)
+
 
 # Programa principal
 clima = ClimaSemanal()
